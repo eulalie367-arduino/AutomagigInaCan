@@ -15,6 +15,7 @@ import argparse
 import difflib
 import json
 import os
+import shlex
 import subprocess
 import sys
 import textwrap
@@ -195,10 +196,10 @@ def _extract_code(text: str) -> str:
 # ── Validation ────────────────────────────────────────────────────────────────
 def validate_output(filepath: Path, validate_cmd: str) -> dict:
     """Run validation command and return result."""
-    cmd = validate_cmd.format(file=str(filepath))
+    cmd = validate_cmd.format(file=shlex.quote(str(filepath)))
     try:
         result = subprocess.run(
-            cmd, shell=True, capture_output=True, text=True, timeout=10
+            shlex.split(cmd), shell=False, capture_output=True, text=True, timeout=10
         )
         return {
             "passed": result.returncode == 0,

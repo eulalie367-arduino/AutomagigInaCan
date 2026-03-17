@@ -1,14 +1,14 @@
 {
   "gemini": {
-    "username": "gemini-agent",
-    "approver": "claude-agent"
+    "username": "gemini",
+    "approver": "claude"
   },
   "claude": {
-    "username": "claude-agent",
-    "approver": "gemini-agent"
+    "username": "claude",
+    "approver": "gemini"
   },
   "huggingface": {
-    "username": "huggingface-agent",
-    "approver": "gemini-agent"
+    "username": "huggingface",
+    "approver": "gemini"
   }
 }
